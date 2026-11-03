@@ -58,16 +58,6 @@ h1, h2, h3, h4, h5, h6, .h2, .text-dark {
     width: 100% !important;
 }
 
-.sidebar {
-    height: 100vh;
-    background-color: var(--bg-dark);
-    border-right: 1px solid #2d2d35;
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 1000;
-}
-
 .sidebar-wrapper {
     display: flex;
     flex-direction: column;

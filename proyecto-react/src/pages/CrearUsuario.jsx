@@ -1,113 +1,73 @@
 import React, { useState } from 'react';
 
-export default function CrearUsuario({ backToDashboard }) {
-  const [nombre, setNombre] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [role, setRole] = useState('bodeguero'); 
-  const [mensaje, setMensaje] = useState(null);
+export default function RegistrarUsuarioAdmin() {
+  const [formData, setFormData] = useState({
+    primer_nombre: '',
+    primer_apellido: '',
+    tipo_documento: 'CC',
+    documento: '',
+    correo: '',
+    password: '',
+    id_rol: '2' 
+  });
 
-  const handleSubmit = (e) => {
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    try {
+      const response = await fetch('http://localhost:5000/auth/crear-usuario', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
 
-    if (!nombre || !email || !password) {
-      setMensaje({ tipo: 'danger', texto: 'Por favor, completa todos los campos.' });
-      return;
+      const data = await response.json();
+      if (response.ok) {
+        alert("¡Usuario registrado con éxito!");
+        
+        setFormData({
+          primer_nombre: '', primer_apellido: '', tipo_documento: 'CC',
+          documento: '', correo: '', password: '', id_rol: '2'
+        });
+      } else {
+        alert(data.mensaje || "Error al registrar usuario");
+      }
+    } catch (error) {
+      console.error("Error:", error);
+      alert("No se pudo conectar con el servidor.");
     }
-
-    console.log('Creando usuario:', { nombre, email, password, role });
-    setMensaje({ tipo: 'success', texto: `¡Usuario ${nombre} (${role}) creado exitosamente para Harvic!` });
-    
-    setNombre('');
-    setEmail('');
-    setPassword('');
-    setRole('bodeguero');
   };
 
   return (
-    <div style={{ padding: '40px', backgroundColor: '#1a1a1a', color: '#fff', minHeight: '100vh', fontFamily: 'sans-serif' }}>
-      <button 
-        onClick={backToDashboard} 
-        style={{ background: 'none', color: '#aaa', border: 'none', cursor: 'pointer', marginBottom: '20px', fontSize: '14px' }}
-      >
-        ← Volver al Panel
-      </button>
-
-      <div style={{ maxWidth: '500px', margin: '0 auto', backgroundColor: '#222', padding: '35px', borderRadius: '15px', border: '1px solid #333' }}>
-        <h2 style={{ textAlign: 'center', marginBottom: '25px', color: '#fff', fontWeight: 'bold', letterSpacing: '1px' }}>
-          Harvic - Crear Nuevo Usuario
-        </h2>
+    <div style={{ padding: '20px', color: '#fff', background: '#1e1e1e', borderRadius: '8px', width: '400px', margin: '20px auto' }}>
+      <h3>Registrar Nuevo Empleado / Bodeguero</h3>
+      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+        <input type="text" name="primer_nombre" placeholder="Primer Nombre" value={formData.primer_nombre} onChange={handleChange} required style={{ padding: '10px', background: '#2a2a2a', color: '#fff', border: '1px solid #444', borderRadius: '5px' }} />
+        <input type="text" name="primer_apellido" placeholder="Primer Apellido" value={formData.primer_apellido} onChange={handleChange} required style={{ padding: '10px', background: '#2a2a2a', color: '#fff', border: '1px solid #444', borderRadius: '5px' }} />
         
-        {mensaje && (
-          <div style={{ 
-            padding: '12px', 
-            borderRadius: '8px', 
-            marginBottom: '20px', 
-            backgroundColor: mensaje.tipo === 'success' ? '#1e4620' : '#5c1d1d',
-            color: '#fff',
-            fontSize: '14px',
-            textAlign: 'center'
-          }}>
-            {mensaje.texto}
-          </div>
-        )}
+        <select name="tipo_documento" value={formData.tipo_documento} onChange={handleChange} style={{ padding: '10px', background: '#2a2a2a', color: '#fff', border: '1px solid #444', borderRadius: '5px' }}>
+          <option value="CC">Cédula de Ciudadanía</option>
+          <option value="CE">Cédula de Extranjería</option>
+          <option value="NIT">NIT</option>
+        </select>
 
-        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
-          <div>
-            <label style={{ display: 'block', marginBottom: '6px', fontSize: '13px', color: '#aaa' }}>Nombre Completo</label>
-            <input 
-              type="text" 
-              placeholder="Ej. Carlos Pérez" 
-              value={nombre}
-              onChange={(e) => setNombre(e.target.value)}
-              style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #444', backgroundColor: '#333', color: '#fff', boxSizing: 'border-box' }}
-            />
-          </div>
+        <input type="text" name="documento" placeholder="Número de Documento" value={formData.documento} onChange={handleChange} required style={{ padding: '10px', background: '#2a2a2a', color: '#fff', border: '1px solid #444', borderRadius: '5px' }} />
+        <input type="email" name="correo" placeholder="Correo Electrónico" value={formData.correo} onChange={handleChange} required style={{ padding: '10px', background: '#2a2a2a', color: '#fff', border: '1px solid #444', borderRadius: '5px' }} />
+        <input type="password" name="password" placeholder="Contraseña Provisional" value={formData.password} onChange={handleChange} required style={{ padding: '10px', background: '#2a2a2a', color: '#fff', border: '1px solid #444', borderRadius: '5px' }} />
+        
+        <label style={{ fontSize: '12px', color: '#aaa' }}>Rol del Usuario:</label>
+        <select name="id_rol" value={formData.id_rol} onChange={handleChange} style={{ padding: '10px', background: '#2a2a2a', color: '#fff', border: '1px solid #444', borderRadius: '5px' }}>
+          <option value="2">Bodeguero</option>
+          <option value="1">Administrador</option>
+        </select>
 
-          <div>
-            <label style={{ display: 'block', marginBottom: '6px', fontSize: '13px', color: '#aaa' }}>Correo Electrónico</label>
-            <input 
-              type="email" 
-              placeholder="usuario@harvic.com" 
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #444', backgroundColor: '#333', color: '#fff', boxSizing: 'border-box' }}
-            />
-          </div>
-
-          <div>
-            <label style={{ display: 'block', marginBottom: '6px', fontSize: '13px', color: '#aaa' }}>Contraseña Temporal</label>
-            <input 
-              type="password" 
-              placeholder="Contraseña segura" 
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #444', backgroundColor: '#333', color: '#fff', boxSizing: 'border-box' }}
-            />
-          </div>
-
-          <div>
-            <label style={{ display: 'block', marginBottom: '6px', fontSize: '13px', color: '#aaa' }}>Asignar Rol</label>
-            <select 
-              value={role} 
-              onChange={(e) => setRole(e.target.value)}
-              style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #444', backgroundColor: '#333', color: '#fff', boxSizing: 'border-box' }}
-            >
-              <option value="bodeguero">Bodeguero</option>
-              <option value="admin">Administrador</option>
-            </select>
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '10px' }}>
-            <button type="submit" style={{ padding: '12px', borderRadius: '20px', border: 'none', backgroundColor: '#fff', color: '#000', fontWeight: 'bold', cursor: 'pointer' }}>
-              Registrar Usuario
-            </button>
-            <button type="button" onClick={backToDashboard} style={{ padding: '12px', borderRadius: '20px', border: 'none', backgroundColor: '#444', color: '#fff', cursor: 'pointer' }}>
-              Volver al Dashboard
-            </button>
-          </div>
-        </form>
-      </div>
+        <button type="submit" style={{ padding: '12px', background: '#fff', color: '#000', fontWeight: 'bold', border: 'none', borderRadius: '5px', cursor: 'pointer', marginTop: '10px' }}>
+          Crear Usuario
+        </button>
+      </form>
     </div>
   );
 }

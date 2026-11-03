@@ -1,13 +1,34 @@
-import React from 'react';
+import React, { useState } from 'react';
 
-export default function AlertasStock({ backToDashboard }) {
-  const rolUsuario = localStorage.getItem("id_rol");
+export default function Entradas({ backToDashboard }) {
+  const [idProducto, setIdProducto] = useState('');
+  const [cantidad, setCantidad] = useState('');
 
-  const alertas = [
-    { codigo: 'P035', nombre: 'JBL Charge 5', categoria: 'Parlante', stock: '10 U' },
-    { codigo: 'P022', nombre: 'Sony WF-1000XM5', categoria: 'Periférico', stock: '17 U' },
-    { codigo: 'P005', nombre: 'Marshall Acton III', categoria: 'Parlante', stock: '19 U' },
-  ];
+  const handleEntrada = async (e) => {
+    e.preventDefault();
+    try {
+      const response = await fetch('http://localhost:5000/productos/entrada', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 
+          id_producto: parseInt(idProducto), 
+          cantidad: parseInt(cantidad) 
+        })
+      });
+
+      const data = await response.json();
+      if (response.ok) {
+        alert("¡Entrada de mercancía registrada con éxito!");
+        setIdProducto('');
+        setCantidad('');
+      } else {
+        alert(data.mensaje || "Error al registrar la entrada");
+      }
+    } catch (error) {
+      console.error("Error de conexión:", error);
+      alert("No se pudo conectar con el servidor Flask.");
+    }
+  };
 
   return (
     <div style={{ padding: '40px', backgroundColor: '#1a1a1a', color: '#fff', minHeight: '100vh', fontFamily: 'sans-serif' }}>
@@ -18,38 +39,39 @@ export default function AlertasStock({ backToDashboard }) {
         ← Volver al Panel
       </button>
 
-      <h2 style={{ marginBottom: '20px', fontWeight: 'bold', letterSpacing: '1px' }}>Alertas de Stock</h2>
+      <div style={{ maxWidth: '500px', margin: '0 auto', backgroundColor: '#222', padding: '35px', borderRadius: '15px', border: '1px solid #333' }}>
+        <h2 style={{ marginBottom: '5px', fontWeight: 'bold' }}>Entradas de Inventario</h2>
+        <p style={{ color: '#888', fontSize: '14px', marginBottom: '25px' }}>Registrar ingreso de mercancía nueva</p>
+        
+        <form onSubmit={handleEntrada} style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+          <div>
+            <label style={{ display: 'block', marginBottom: '6px', fontSize: '13px', color: '#aaa' }}>ID del Producto</label>
+            <input 
+              type="number" 
+              value={idProducto}
+              onChange={(e) => setIdProducto(e.target.value)}
+              required
+              placeholder="Ej. 1" 
+              style={{ width: '100%', padding: '12px', backgroundColor: '#333', border: '1px solid #444', borderRadius: '8px', color: '#fff', boxSizing: 'border-box', outline: 'none' }} 
+            />
+          </div>
 
-      <div style={{ backgroundColor: '#222', borderRadius: '12px', overflow: 'hidden', border: '1px solid #333' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
-          <thead>
-            <tr style={{ backgroundColor: '#2d2d2d', color: '#ccc', borderBottom: '1px solid #444' }}>
-              <th style={{ padding: '15px' }}>Código</th>
-              <th style={{ padding: '15px' }}>Nombre</th>
-              <th style={{ padding: '15px' }}>Categoría</th>
-              <th style={{ padding: '15px' }}>Stock</th>
-              {rolUsuario === "1" && <th style={{ padding: '15px' }}>Acciones</th>}
-            </tr>
-          </thead>
-          <tbody>
-            {alertas.map((item) => (
-              <tr key={item.codigo} style={{ borderBottom: '1px solid #333' }}>
-                <td style={{ padding: '15px', color: '#aaa' }}>{item.codigo}</td>
-                <td style={{ padding: '15px', fontWeight: '500' }}>{item.nombre}</td>
-                <td style={{ padding: '15px', color: '#ccc' }}>{item.categoria}</td>
-                <td style={{ padding: '15px', color: '#ff4d4d', fontWeight: 'bold' }}>{item.stock}</td>
-                
-                {rolUsuario === "1" && (
-                  <td style={{ padding: '15px' }}>
-                    <button style={{ background: '#333', color: '#fff', border: '1px solid #444', padding: '6px 14px', borderRadius: '8px', cursor: 'pointer', fontSize: '13px' }}>
-                      Ajustar
-                    </button>
-                  </td>
-                )}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+          <div>
+            <label style={{ display: 'block', marginBottom: '6px', fontSize: '13px', color: '#aaa' }}>Cantidad a ingresar</label>
+            <input 
+              type="number" 
+              value={cantidad}
+              onChange={(e) => setCantidad(e.target.value)}
+              required
+              placeholder="Ej. 10" 
+              style={{ width: '100%', padding: '12px', backgroundColor: '#333', border: '1px solid #444', borderRadius: '8px', color: '#fff', boxSizing: 'border-box', outline: 'none' }} 
+            />
+          </div>
+
+          <button type="submit" style={{ backgroundColor: '#fff', color: '#000', border: 'none', padding: '12px', borderRadius: '20px', cursor: 'pointer', fontWeight: 'bold', marginTop: '10px' }}>
+            Registrar entrada
+          </button>
+        </form>
       </div>
     </div>
   );

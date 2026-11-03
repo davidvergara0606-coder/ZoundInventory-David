@@ -36,10 +36,10 @@ export const AppRouter = () => {
   return (
     <Router>
       <Routes>
-        {/* Ruta pública */}
+        
         <Route path="/" element={<Login />} />
 
-        {/* Rutas exclusivas para el Administrador */}
+        
         <Route 
           path="/admin-dashboard" 
           element={
@@ -57,7 +57,7 @@ export const AppRouter = () => {
           } 
         />
 
-        {/* Rutas exclusivas para el Bodeguero */}
+        
         <Route 
           path="/bodeguero-dashboard" 
           element={
@@ -75,7 +75,7 @@ export const AppRouter = () => {
           } 
         />
 
-        {/* Rutas compartidas / generales de inventario para ambos roles */}
+        
         <Route path="/inventario" element={<ProtectedRoute><Inventario /></ProtectedRoute>} />
         <Route path="/inventario-crud" element={<ProtectedRoute><InventarioCRUD /></ProtectedRoute>} />
         <Route path="/catalogo" element={<ProtectedRoute><ProductosCatalogo /></ProtectedRoute>} />
@@ -84,7 +84,7 @@ export const AppRouter = () => {
         <Route path="/alertas-stock" element={<ProtectedRoute><AlertasStock /></ProtectedRoute>} />
         <Route path="/reportes" element={<ProtectedRoute><Reportes /></ProtectedRoute>} />
 
-        {/* Redirección por defecto si la ruta no existe */}
+        
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Router>

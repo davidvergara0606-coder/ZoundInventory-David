@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './App.css'; 
 
-
 import Login from './pages/login';
 import Dashboard from './pages/Dashboard';
 import DashboardBodega from './pages/DashboardBodega';
@@ -32,6 +31,7 @@ export default function App() {
     setRolUsuario(null);
     setVistaActual('dashboard');
     setSeccionInterna(null);
+    localStorage.clear();
     window.history.pushState(null, null, window.location.href);
   };
 
@@ -43,11 +43,6 @@ export default function App() {
       };
     }
   }, [usuarioLogueado]);
-
-  const irAlDashboard = () => {
-    setVistaActual('dashboard');
-    setSeccionInterna(null);
-  };
 
   if (!usuarioLogueado) {
     return <Login onLogin={manejarLogin} />;
@@ -134,7 +129,6 @@ export default function App() {
 
       {/* Contenido Principal */}
       <main className="contenido-principal">
-        
         {vistaActual === 'dashboard' && (
           <div>
             {rolUsuario === 'admin' ? (
@@ -145,15 +139,14 @@ export default function App() {
           </div>
         )}
 
-        {vistaActual === 'entradas' && <Entradas backToDashboard={irAlDashboard} />}
-        {vistaActual === 'salidas' && <SalidasForm backToDashboard={irAlDashboard} />}
-        {vistaActual === 'inventario' && <InventarioCRUD backToDashboard={irAlDashboard} />}
-        {vistaActual === 'reportes' && <Reportes backToDashboard={irAlDashboard} />}
-        {vistaActual === 'productos' && <ProductosCatalogo backToDashboard={irAlDashboard} />}
-        {vistaActual === 'alertas' && <AlertasStock backToDashboard={irAlDashboard} />}
-        {vistaActual === 'perfil' && <PerfilUsuario backToDashboard={irAlDashboard} />}
-        {vistaActual === 'crear-usuario' && <CrearUsuario backToDashboard={irAlDashboard} />}
-
+        {vistaActual === 'entradas' && <Entradas onNavigate={setVistaActual} />}
+        {vistaActual === 'salidas' && <SalidasForm onNavigate={setVistaActual} />}
+        {vistaActual === 'inventario' && <InventarioCRUD onNavigate={setVistaActual} />}
+        {vistaActual === 'reportes' && <Reportes onNavigate={setVistaActual} />}
+        {vistaActual === 'productos' && <ProductosCatalogo onNavigate={setVistaActual} />}
+        {vistaActual === 'alertas' && <AlertasStock onNavigate={setVistaActual} />}
+        {vistaActual === 'perfil' && <PerfilUsuario onNavigate={setVistaActual} />}
+        {vistaActual === 'crear-usuario' && <CrearUsuario onNavigate={setVistaActual} />}
       </main>
     </div>
   );
