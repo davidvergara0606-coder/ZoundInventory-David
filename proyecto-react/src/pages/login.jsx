@@ -9,7 +9,7 @@ export default function Login({ onLogin }) {
 
     if (documento.trim() !== '' && password.trim() !== '') {
       try {
-        const response = await fetch('http://localhost:5000/auth/login', {
+        const response = await fetch('/api/auth/login', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -21,7 +21,8 @@ export default function Login({ onLogin }) {
 
         if (response.ok) {
           
-          localStorage.setItem("id_usuario", data.id); 
+          localStorage.setItem("id_usuario", data.id);
+          localStorage.setItem("documento", documento);
           localStorage.setItem("usuario", data.usuario);
           localStorage.setItem("id_rol", data.id_rol); 
           

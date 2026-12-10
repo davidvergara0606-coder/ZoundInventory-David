@@ -6,7 +6,7 @@ export default function AlertasStock({ backToDashboard }) {
 
   const cargarAlertas = async () => {
     try {
-      const response = await fetch('http://localhost:5000/productos');
+      const response = await fetch('/api/productos');
       const data = await response.json();
       if (response.ok) {
         

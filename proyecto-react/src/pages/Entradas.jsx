@@ -7,7 +7,7 @@ export default function Entradas({ backToDashboard }) {
   const handleEntrada = async (e) => {
     e.preventDefault();
     try {
-      const response = await fetch('http://localhost:5000/productos/entrada', {
+      const response = await fetch('/api/productos/entrada', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ 

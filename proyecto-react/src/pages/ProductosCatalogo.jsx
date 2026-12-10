@@ -12,7 +12,7 @@ export default function CRUDProductos() {
  
   const cargarProductos = async () => {
     try {
-      const response = await fetch('http://localhost:5000/productos');
+      const response = await fetch('/api/productos');
       const data = await response.json();
       if (response.ok) {
         setProductos(data);
@@ -38,8 +38,8 @@ export default function CRUDProductos() {
     };
 
     const url = editandoId 
-      ? `http://localhost:5000/productos/${editandoId}` 
-      : 'http://localhost:5000/productos';
+      ? `/api/productos/${editandoId}` 
+      : '/api/productos';
     
     const method = editandoId ? 'PUT' : 'POST';
 
@@ -79,7 +79,7 @@ export default function CRUDProductos() {
     if (!window.confirm("¿Estás seguro de eliminar este producto?")) return;
 
     try {
-      const response = await fetch(`http://localhost:5000/productos/${id}`, {
+      const response = await fetch(`/api/productos/${id}`, {
         method: 'DELETE'
       });
 

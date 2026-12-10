@@ -12,29 +12,28 @@ export default function MiPerfil() {
   const [editando, setEditando] = useState(false);
 
   
-  const idUsuario = localStorage.getItem("id_usuario");
+  const idUsuario = localStorage.getItem("id_usuario"); // se mantiene para guardar cambios
+  const documento = localStorage.getItem("documento");
 
-  
-  useEffect(() => {
-    if (idUsuario) {
-      fetch(`http://localhost:5000/auth/perfil/${idUsuario}`)
-        .then(res => res.json())
-        .then(data => {
-          if (res.ok) {
-            setPerfil({
-              primer_nombre: data.primer_nombre || '',
-              primer_apellido: data.primer_apellido || '',
-              correo: data.correo || '',
-              documento: data.documento || '',
-              rolAsignado: Number(data.id_rol) === 1 ? 'Administrador' : 'Bodeguero Operativo'
-            });
-          } else {
-            console.error(data.mensaje);
-          }
-        })
-        .catch(err => console.error("Error de conexión:", err));
-    }
-  }, [idUsuario]);
+useEffect(() => {
+  if (!documento) return;
+  fetch(`/api/auth/perfil/${documento}`)
+    .then(async (res) => {
+      const data = await res.json();
+      if (res.ok) {
+        setPerfil({
+          primer_nombre: data.primer_nombre || '',
+          primer_apellido: data.primer_apellido || '',
+          correo: data.correo || '',
+          documento: data.documento || '',
+          rolAsignado: Number(data.id_rol) === 1 ? 'Administrador' : 'Bodeguero Operativo'
+        });
+      } else {
+        console.error(data.mensaje);
+      }
+    })
+    .catch(err => console.error("Error de conexión:", err));
+}, [documento]);
 
   
   const handleGuardarCambios = async () => {
@@ -50,7 +49,7 @@ export default function MiPerfil() {
         datosAEnviar.password = nuevoPassword;
       }
 
-      const response = await fetch(`http://localhost:5000/auth/perfil/actualizar/${idUsuario}`, {
+      const response = await fetch(`/api/auth/perfil/actualizar/${idUsuario}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(datosAEnviar)

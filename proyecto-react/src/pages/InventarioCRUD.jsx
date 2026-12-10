@@ -7,7 +7,7 @@ export default function InventarioCRUD({ backToDashboard }) {
 
   const cargarProductos = async () => {
     try {
-      const res = await fetch('http://localhost:5000/productos');
+      const res = await fetch('/api/productos');
       const data = await res.json();
       if (res.ok) setProductos(data);
     } catch (err) {
@@ -22,7 +22,7 @@ export default function InventarioCRUD({ backToDashboard }) {
   const eliminarProducto = async (id) => {
     if (!window.confirm("¿Estás seguro de eliminar este producto?")) return;
     try {
-      const res = await fetch(`http://localhost:5000/productos/${id}`, { method: 'DELETE' });
+      const res = await fetch(`/api/productos/${id}`, { method: 'DELETE' });
       const data = await res.json();
       if (res.ok) {
         alert(data.mensaje);

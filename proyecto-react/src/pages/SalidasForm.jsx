@@ -8,7 +8,7 @@ export default function SalidasForm({ backToDashboard }) {
     e.preventDefault();
     try {
       // Endpoint que ajuste o reste stock en tu backend
-      const response = await fetch(`http://localhost:5000/productos/salida`, {
+      const response = await fetch(`/api/productos/salida`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ 

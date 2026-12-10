@@ -5,7 +5,7 @@ export default function Inventario({ backToDashboard }) {
   const [busqueda, setBusqueda] = useState('');
 
   useEffect(() => {
-    fetch('http://localhost:5000/productos')
+    fetch('/api/productos')
       .then(res => res.json())
       .then(data => {
         if (Array.isArray(data)) setProductos(data);
